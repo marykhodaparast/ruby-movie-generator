@@ -211,6 +211,6 @@ class TrailerGenerator
   end
 
   def escape_filter_path(path)
-    path.to_s.gsub(/([\\:'\[\],;= ])/){ |char| "\\\\#{char}" }
+    path.to_s.gsub(/([\\:'\[\],;= ])/){ |char| "\\#{char}" }
   end
 end
