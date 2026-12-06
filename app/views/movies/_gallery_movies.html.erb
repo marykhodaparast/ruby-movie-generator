@@ -2,12 +2,7 @@
 <% movies.each do |movie| %>
   <article class="movie-card">
     <div class="movie-card-image">
-      <% trailer_number = movie[:index].to_i % 3 %>
-      <% trailer_path = [
-        '/videos/sample-trailer.mp4',
-        '/videos/trailer-2.mp4',
-        '/videos/trailer-3.mp4'
-      ][trailer_number] %>
+      <% trailer_path = movie[:trailer_url] %>
 
       <video
         src="<%= trailer_path %>"

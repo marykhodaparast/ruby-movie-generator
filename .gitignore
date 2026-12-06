@@ -33,3 +33,7 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+
+# Generated movie trailers
+/public/generated_trailers/*
+!/public/generated_trailers/.keep
