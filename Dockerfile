@@ -8,7 +8,7 @@ WORKDIR /rails
 
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y \
-    curl libjemalloc2 libvips libpq5 && \
+    curl ffmpeg libjemalloc2 libvips libpq5 && \
     ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 \
     /usr/local/lib/libjemalloc.so && \
     rm -rf /var/lib/apt/lists/*
@@ -35,6 +35,13 @@ RUN bundle install && \
     "${BUNDLE_PATH}"/ruby/*/cache \
     "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile -j 1 --gemfile
+
+RUN echo "=== BUNDLE SIZE ===" && \
+    du -sh /usr/local/bundle && \
+    echo "=== RAILS PROJECT SIZE ===" && \
+    du -sh /rails && \
+    echo "=== LARGEST BUNDLE DIRECTORIES ===" && \
+    du -h -d 2 /usr/local/bundle | sort -h | tail -20
 
 COPY . .
 

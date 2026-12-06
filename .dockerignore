@@ -49,3 +49,5 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+/public/generated_trailers/*
+!/public/generated_trailers/.keep
